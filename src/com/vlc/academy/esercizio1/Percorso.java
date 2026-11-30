@@ -1,6 +1,7 @@
 package com.vlc.academy.esercizio1;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -38,14 +39,15 @@ public class Percorso {
         return f;
     }
 
-    //TODO:Must be ordered by hour then minutes
     public List<Fermata> getFermate(){
-        List<Fermata> tmp = new ArrayList<>();
-        // = stops
-       //         .stream()
-       //         .
-       //         .collect(Collectors.toList());
-
+        List<Fermata> tmp= new ArrayList<>();
+                stops
+                .stream()
+                .sorted(Comparator.comparingInt(Fermata::getOra)
+                        .thenComparingInt((Fermata::getMinuti)))
+                .forEach(tmp::add);
         return tmp;
     }
+
+
 }
