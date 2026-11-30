@@ -1,0 +1,39 @@
+Gestione Orari e Ritardi Treni
+Si vuole realizzare un'applicazione in Java nel package com.vlc.academy.treni per gestire percorsi ferroviari, fermate programmate, treni effettivi in circolazione, passaggi alle stazioni e statistiche sui ritardi.
+Il sistema ruota attorno alla classe principale Orari e alle entità Percorso, Fermata, Treno e Passaggio, oltre alle eccezioni checked PercorsoNonValido e StazioneNonValida.
+R1 – Percorsi
+La classe Orari gestisce l'insieme dei percorsi ferroviari.
+creaPercorso(String codice, String categoria) crea e registra un nuovo oggetto Percorso con il codice identificativo (es. "IC2345") e la categoria (es. "Intercity"), restituendolo. Un percorso appena creato non è straordinario (isStraordinario() restituisce false).
+La classe Percorso espone almeno:
+getCodice() (String)
+getCategoria() (String)
+isStraordinario() (boolean) e setStraordinario(boolean)
+Orari.getPercorsi() restituisce la collezione dei percorsi registrati.
+Orari.getPercorso(String codice) ricerca e restituisce il Percorso corrispondente al codice indicato.
+R2 – Fermate
+Ogni Percorso prevede una serie di fermate programmate, rappresentate dalla classe Fermata.
+Percorso.aggiungiFermata(String stazione, int ora, int minuti) crea una Fermata per la stazione indicata con l'orario previsto espresso in ore e minuti, la associa al percorso e la restituisce.
+Percorso.getFermate() restituisce le fermate del percorso ordinate cronologicamente in base all'orario previsto (prima per ora, poi per minuti).
+Fermata deve fornire una rappresentazione testuale leggibile tramite toString() (ad esempio includendo stazione e orario previsto).
+R3 – Treni
+La classe Treno rappresenta l'effettuazione di un Percorso in una specifica data (giorno, mese, anno).
+Orari.nuovoTreno(String codicePercorso, int giorno, int mese, int anno) crea e registra un nuovo Treno associato al percorso identificato da codicePercorso per la data indicata, restituendolo. Se il codice del percorso non esiste, lancia l'eccezione PercorsoNonValido.
+Orari.getTreni() restituisce l'elenco dei treni ordinato in senso decrescente per data (prima per anno, poi per mese, poi per giorno).
+La classe Treno espone:
+getPercorso() (restituisce il Percorso associato)
+getGiorno(), getMese(), getAnno() (int)
+una rappresentazione toString() significativa del treno.
+R4 – Passaggi e ritardi
+Durante il viaggio, un Treno transita o ferma presso le stazioni previste, generando oggetti Passaggio.
+Treno.arrivato() indica (boolean) se il treno ha già almeno un passaggio registrato (true se ha effettuato almeno un passaggio, false altrimenti).
+Treno.registraPassaggio(Fermata fermata, int ora, int minuti) registra il passaggio del treno alla Fermata indicata all'orario effettivo (ora, minuti) e restituisce l'oggetto Passaggio creato. Se la fermata non appartiene al percorso del treno (o non è valida per quel percorso), lancia l'eccezione StazioneNonValida.
+Passaggio.ritardo() calcola e restituisce (int) il ritardo in minuti rispetto all'orario programmato della Fermata (ad esempio, previsto 16:45 e passaggio 16:50 -> ritardo 5 minuti; previsto 18:00 e passaggio 18:30 -> ritardo 30 minuti).
+R5 – Statistiche sui ritardi
+Sia Treno sia Percorso espongono metodi di riepilogo sui ritardi registrati:
+Su Treno:
+ritardoMassimo() (int / double a seconda della convenzione adottata, nel test stampato come valore numerico) restituisce il ritardo più alto registrato tra i passaggi del treno.
+ritardoFinale() restituisce il ritardo complessivo/finale del treno calcolato sui passaggi registrati (nel MainTreni di esempio, con passaggi di 5 e 30 minuti su t1, il valore atteso è 35).
+Su Percorso:
+ritardoMedio() restituisce il ritardo medio calcolato sui treni/passaggi associati al percorso.
+ritardoFinale() restituisce il ritardo finale/complessivo associato al percorso.
+
