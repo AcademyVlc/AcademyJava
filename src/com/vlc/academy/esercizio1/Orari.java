@@ -1,10 +1,12 @@
 package com.vlc.academy.esercizio1;
 
+import java.time.DateTimeException;
+import java.time.LocalDate;
 import java.util.*;
 
 public class Orari {
-    private Map<String,Percorso> routes =new HashMap<String,Percorso>();
-    private List<Treno> trains=new ArrayList<>();
+    private final Map<String,Percorso> routes = new HashMap<>();
+    private final List<Treno> trains=new ArrayList<>();
 
     public Percorso creaPercorso(String codice, String categoria){
         Percorso p=new Percorso(codice,categoria);
@@ -23,8 +25,14 @@ public class Orari {
         }
 
 
-
     public Treno nuovoTreno(String codicePercorso, int giorno, int mese, int anno){
+
+        try {
+            LocalDate date = LocalDate.of(anno, mese, giorno);
+        } catch (DateTimeException e) {
+            throw new PercorsoNonValido("Data illegale");
+        }
+
 
         Percorso p=getPercorso(codicePercorso);
         if (p==null){

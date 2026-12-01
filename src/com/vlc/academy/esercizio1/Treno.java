@@ -8,7 +8,7 @@ public class Treno {
     private final int giorno;
     private final int mese;
     private final int anno;
-    private final List<Passaggio> passaggi=new ArrayList<Passaggio>();
+    private final List<Passaggio> passaggi= new ArrayList<>();
 
     public Treno(Percorso p, int giorno, int mese, int anno) {
         this.percorso = p;
@@ -31,7 +31,11 @@ public class Treno {
         return anno;
     }
 
-    public Passaggio registraPassaggio(Fermata fermata, int ora, int minuti){
+    public Passaggio registraPassaggio(Fermata fermata, int ora, int minuti) throws StazioneNonValida {
+        if (ora<1 || ora>23) throw new StazioneNonValida("Ora inserita non valida");
+        if (minuti<0 || minuti>59) throw new StazioneNonValida("Minuti inseriti non validi");
+        if(fermata==null) throw new StazioneNonValida("Fermata null");
+
         if(percorso.getFermate().contains(fermata)){
             Passaggio p=new Passaggio(fermata,ora,minuti);
             this.passaggi.add(p);

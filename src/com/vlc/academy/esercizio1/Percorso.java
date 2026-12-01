@@ -3,14 +3,13 @@ package com.vlc.academy.esercizio1;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class Percorso {
     private final String codice;
     private final String categoria;
     private boolean straordinario;
-    private final List<Fermata> stops=new ArrayList<Fermata>();
-    private final List<Treno> trains=new ArrayList<Treno>();
+    private final List<Fermata> stops= new ArrayList<>();
+    private final List<Treno> trains= new ArrayList<>();
 
     public Percorso(String codice, String categoria) {
         this.codice = codice;
@@ -35,6 +34,12 @@ public class Percorso {
     }
 
     public Fermata aggiungiFermata(String stazione,int ora, int minuti){
+
+        if (stazione==null) throw new StazioneNonValida("Una stazione non può essere null");
+        if (stazione.isEmpty()) throw new StazioneNonValida("Una stazione non può essere vuota");
+        if (ora<1 || ora>23) throw new PercorsoNonValido("Ora inserita non valida");
+        if (minuti<0 || minuti>59) throw new PercorsoNonValido("Minuti inseriti non validi");
+
         Fermata f= new Fermata(stazione,ora,minuti);
         stops.add(f);
         return f;

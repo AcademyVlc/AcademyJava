@@ -1,9 +1,9 @@
 package com.vlc.academy.esercizio1;
 
 public class Passaggio {
-    private Fermata fermata;
-    private int ora;
-    private int minuti;
+    private final Fermata fermata;
+    private final int ora;
+    private final int minuti;
 
     public Passaggio(Fermata fermata, int ora, int minuti) {
         this.fermata = fermata;
