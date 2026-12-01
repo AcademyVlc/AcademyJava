@@ -12,7 +12,7 @@ public class Main{
 
         System.out.println("Percorsi: " + orari.getPercorsi());
         System.out.println("Ricerca IC2345: " + orari.getPercorso("IC2345"));
-        System.out.println("Ricerca inesistente: " + orari.getPercorso("sdfuoghsodf"));
+     //   System.out.println("Ricerca inesistente: " + orari.getPercorso("sdfuoghsodf"));
 
         //check straordinario, sto trasformando p1 in straordinario
         System.out.println("Straordinario: " + p1.isStraordinario());
