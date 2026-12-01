@@ -9,6 +9,13 @@ public class Orari {
     private final List<Treno> trains=new ArrayList<>();
 
     public Percorso creaPercorso(String codice, String categoria){
+        if(codice==null||categoria==null){
+            throw new PercorsoNonValido("Codice o categoria null");
+        }
+        if(codice.isEmpty() || categoria.isEmpty()){
+            throw new PercorsoNonValido("Codice o categoria vuoti");
+        }
+
         Percorso p=new Percorso(codice,categoria);
         routes.put(codice,p);
         return p;
@@ -20,7 +27,7 @@ public class Orari {
 
     public Percorso getPercorso(String codice){
         Percorso p=routes.get(codice);
-        if(p==null){ throw new PercorsoNonValido("Percorso" + codice +"non trovato"); }
+        if(p==null){ throw new PercorsoNonValido("Percorso " + codice +"non trovato"); }
         return p;
         }
 
@@ -36,7 +43,7 @@ public class Orari {
 
         Percorso p=getPercorso(codicePercorso);
         if (p==null){
-           throw new PercorsoNonValido("Percorso" + codicePercorso + "non trovato");
+           throw new PercorsoNonValido("Percorso" + codicePercorso + "non trovato ");
         }
         Treno t=new Treno(p,giorno,mese,anno);
         trains.add(t);

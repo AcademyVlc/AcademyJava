@@ -25,6 +25,6 @@ public class Fermata {
 
     @Override
     public String toString() {
-        return "Fermata " + stazione + " Orario previsto:" + ora + " " + minuti;
+        return "Fermata " + stazione + " con orario previsto:" + ora + ":" + minuti;
     }
 }

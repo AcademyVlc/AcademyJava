@@ -1,31 +1,70 @@
 package com.vlc.academy.esercizio1;
 
 public class Main{
-    public static void main(String[] args){
+    public static void main(String[] args) {
         Orari orari = new Orari();
         // R1 - PERCORSI
+        System.out.println("R1-PERCORSI");
 
         //check creaPercorso
-        Percorso p1 = orari.creaPercorso("IC2345", "Intercity");
-        Percorso p2 = orari.creaPercorso("FR1000", "Frecciarossa");
-        Percorso p3 = orari.creaPercorso("RV5678", "Regionale");
 
-        System.out.println("Percorsi: " + orari.getPercorsi());
-        System.out.println("Ricerca IC2345: " + orari.getPercorso("IC2345"));
-     //   System.out.println("Ricerca inesistente: " + orari.getPercorso("sdfuoghsodf"));
+        Percorso p1=null;
+        Percorso p2=null;
+        Percorso p3=null;
+
+        //Input validi
+        try {
+            p1 = orari.creaPercorso("IC2345", "Intercity");
+            p2 = orari.creaPercorso("FR1000", "Frecciarossa");
+            p3 = orari.creaPercorso("RV5678", "Regionale");
+        } catch (PercorsoNonValido e) {
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
+        }
+
+        //test ricerca corretta
+        try {
+            System.out.println("Percorsi: " + orari.getPercorsi());
+            System.out.println("Ricerca IC2345: " + orari.getPercorso("IC2345"));
+
+        }
+        catch (PercorsoNonValido e) {
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
+        }
+
+        //test ricerca inesistente
+        try{
+        System.out.println("Ricerca inesistente di: sdfuoghsodf");
+        System.out.println( orari.getPercorso("sdfuoghsodf"));}
+        catch (PercorsoNonValido e) {
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
+        }
 
         //check straordinario, sto trasformando p1 in straordinario
-        System.out.println("Straordinario: " + p1.isStraordinario());
+        try{
+        System.out.println(p1 + " Straordinario:" + p1.isStraordinario());
         p1.setStraordinario(true);
-        System.out.println("Straordinario modificato: " + p1.isStraordinario());
+        System.out.println(p1 + " Straordinario modificato:" + p1.isStraordinario());}
+        catch (PercorsoNonValido e) {
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
+        }
+
 
         // R2 - FERMATE
+        System.out.println("R2-FERMATE");
 
-        Fermata f1 = p1.aggiungiFermata("Torino", 8, 30);
-        Fermata f2 = p1.aggiungiFermata("Milano", 10, 15);
-        Fermata f3 = p1.aggiungiFermata("Bologna", 12, 45);
-        Fermata f4 = p1.aggiungiFermata("Firenze", 15, 0);
-        Fermata f5 = p1.aggiungiFermata("Roma", 18, 30);
+        Fermata f1=null;
+        Fermata f2=null;
+        Fermata f3=null;
+        Fermata f4=null;
+        Fermata f5=null;
+
+        //inserimento valido
+        try{
+         f1 = p1.aggiungiFermata("Torino", 8, 30);
+         f2 = p1.aggiungiFermata("Milano", 10, 15);
+         f3 = p1.aggiungiFermata("Bologna", 12, 45);
+         f4 = p1.aggiungiFermata("Firenze", 15, 0);
+         f5 = p1.aggiungiFermata("Roma", 18, 30);
 
         // Inserimento fuori ordine
         p1.aggiungiFermata("Genova", 7, 45);
@@ -40,47 +79,51 @@ public class Main{
         p2.aggiungiFermata("Roma", 13, 30);
 
         p3.aggiungiFermata("Torino", 6, 0);
-        p3.aggiungiFermata("Asti", 7, 15);
+        p3.aggiungiFermata("Asti", 7, 15);}
+        catch (PercorsoNonValido | StazioneNonValida e) {
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
+        }
 
         // Test eccezioni
 
         try {
             p1.aggiungiFermata(null, 9, 0);
-        } catch (Exception e) {
-            System.out.println(e.getClass() + e.getMessage());
+        } catch (StazioneNonValida e) {
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         try {
             p1.aggiungiFermata("", 9, 0);
-        } catch (Exception e) {
-            System.out.println(e.getClass() + e.getMessage());
+        } catch (StazioneNonValida e) {
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         try {
             p1.aggiungiFermata("Test", -1, 30);
-        } catch (Exception e) {
-            System.out.println(e.getClass() + e.getMessage());
+        } catch (PercorsoNonValido e) {
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         try {
             p1.aggiungiFermata("Test", 25, 30);
-        } catch (Exception e) {
-            System.out.println(e.getClass() + e.getMessage());
+        } catch (PercorsoNonValido e) {
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         try {
             p1.aggiungiFermata("Test", 10, -5);
-        } catch (Exception e) {
-            System.out.println(e.getClass() + e.getMessage());
+        } catch (PercorsoNonValido e) {
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         try {
             p1.aggiungiFermata("Test", 10, 75);
-        } catch (Exception e) {
-            System.out.println(e.getClass() + e.getMessage());
+        } catch (PercorsoNonValido e) {
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         // R3 - TRENI
+        System.out.println("R3-TRENI");
 
         Treno t1 = null;
         Treno t2 = null;
@@ -91,10 +134,10 @@ public class Main{
         try {
             t1 = orari.nuovoTreno("IC2345", 10, 5, 2025);
             t2 = orari.nuovoTreno("IC2345", 15, 5, 2025);
-            t3 = orari.nuovoTreno("FR100", 20, 6, 2025);
+            t3 = orari.nuovoTreno("FR1000", 20, 6, 2025);
             t4 = orari.nuovoTreno("RV5678", 1, 1, 2024);
         } catch (PercorsoNonValido e) {
-            System.out.println(e.getClass() + e.getMessage());
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         //stampe treno per check
@@ -109,25 +152,25 @@ public class Main{
         try {
             orari.nuovoTreno("earihgdiusf", 10, 5, 2025);
         } catch (PercorsoNonValido e) {
-            System.out.println(e.getClass() + e.getMessage());
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         try {
             orari.nuovoTreno("IC2345", 32, 5, 2025);
         } catch (Exception e) {
-            System.out.println(e.getClass() + e.getMessage());
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         try {
             orari.nuovoTreno("IC2345", 10, 13, 2025);
         } catch (Exception e) {
-            System.out.println(e.getClass() + e.getMessage());
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         try {
             orari.nuovoTreno("IC2345", 31, 2, 2025);
         } catch (Exception e) {
-            System.out.println(e.getClass() + e.getMessage());
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         // R4 - PASSAGGI
@@ -148,7 +191,7 @@ public class Main{
             System.out.println("Ritardo pa5: " + pa5.ritardo());
 
         } catch (StazioneNonValida e) {
-            System.out.println(e.getClass() + e.getMessage());
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         System.out.println("T1 arrivato: " + t1.arrivato());
@@ -158,7 +201,7 @@ public class Main{
         try {
             t1.registraPassaggio(p2.getFermate().getFirst(), 9, 10);
         } catch (StazioneNonValida e) {
-            System.out.println(e.getClass() + e.getMessage());
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         // Fermata null
@@ -166,7 +209,7 @@ public class Main{
         try {
             t1.registraPassaggio(null, 10, 0);
         } catch (StazioneNonValida e) {
-            System.out.println(e.getClass() + e.getMessage());
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         // Orari effettivi anomali
@@ -174,13 +217,13 @@ public class Main{
         try {
             t1.registraPassaggio(f1, -1, 30);
         } catch (Exception e) {
-            System.out.println(e.getClass() + e.getMessage());
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         try {
             t1.registraPassaggio(f1, 10, 80);
         } catch (Exception e) {
-            System.out.println(e.getClass() + e.getMessage());
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         // R5 - STATISTICHE TRENO
@@ -189,7 +232,7 @@ public class Main{
             t2.registraPassaggio(f1, 8, 35);
             t2.registraPassaggio(f2, 10, 45);
         } catch (StazioneNonValida e) {
-            System.out.println(e);
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         //test ritardi
@@ -229,7 +272,7 @@ public class Main{
             System.out.println("Passaggio puntuale: " + pa7.ritardo());
 
         } catch (StazioneNonValida e) {
-            System.out.println(e.getClass() + e.getMessage());
+            System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         System.out.println("Ritardo massimo t3: " + t3.ritardoMassimo());

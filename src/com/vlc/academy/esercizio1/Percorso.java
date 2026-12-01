@@ -77,5 +77,8 @@ public class Percorso {
         trains.add(t);
     }
 
-
+    @Override
+    public String toString() {
+        return "Percorso: " + codice;
+    }
 }

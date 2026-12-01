@@ -52,6 +52,7 @@ public class Treno {
 
     public int ritardoMassimo (){
         int max;
+        if(passaggi.isEmpty()) max=0;
         max=passaggi
                 .stream()
                 .mapToInt(Passaggio::ritardo)
@@ -61,6 +62,7 @@ public class Treno {
 
     public int ritardoFinale (){
         int tot;
+        if(passaggi.isEmpty()) tot=0;
         tot=passaggi
                 .stream()
                 .mapToInt(Passaggio::ritardo)
@@ -70,6 +72,6 @@ public class Treno {
 
     @Override
     public String toString() {
-        return String.format("Treno che percorre" + percorso.getCodice() + " di data: " + this.getGiorno() + "/" + this.getMese() + "/" + this.getAnno());
+        return String.format("Treno che fa la tratta " + percorso.getCodice() + " di data: " + this.getGiorno() + "/" + this.getMese() + "/" + this.getAnno());
     }
 }
