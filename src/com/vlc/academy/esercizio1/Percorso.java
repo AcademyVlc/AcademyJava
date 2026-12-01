@@ -64,6 +64,7 @@ public class Percorso {
         return tot;
     }
 
+    //TODO:BUG DEVE TORNARE IL RITARDO TOTALE, NON LA SOMMA DEI RITARDI
     double ritardoFinale(){
         double tot=0.0;
         tot=trains

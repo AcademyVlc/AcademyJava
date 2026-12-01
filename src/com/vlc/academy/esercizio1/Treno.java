@@ -41,7 +41,7 @@ public class Treno {
             this.passaggi.add(p);
             return p;
         }
-        else{ throw  new StazioneNonValida("Stazione" + fermata.getStazione() + " non valida");
+        else{ throw  new StazioneNonValida("Stazione " + fermata.getStazione() + " non valida");
         }
 
     }
@@ -60,6 +60,7 @@ public class Treno {
         return max;
     }
 
+    //TODO:BUG DEVE TORNARE IL RITARDO TOTALE, NON LA SOMMA DEI RITARDI
     public int ritardoFinale (){
         int tot;
         if(passaggi.isEmpty()) tot=0;

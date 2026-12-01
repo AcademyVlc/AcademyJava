@@ -174,9 +174,12 @@ public class Main{
         }
 
         // R4 - PASSAGGI
+        System.out.println("R4-PASSAGGI");
 
+        //Dovrebbe tornare false perchè non ho registrato nessun passaggio
         System.out.println("T1 arrivato: " + t1.arrivato());
 
+        //pa3 dovrebbe essere in anticipo(previsto per le 12 e 45) e tornare un negativo
         try {
             Passaggio pa1 = t1.registraPassaggio(f1, 8, 35);
             Passaggio pa2 = t1.registraPassaggio(f2, 10, 45);
@@ -194,13 +197,14 @@ public class Main{
             System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
+        //check se ora è arrivato dopo aver registrato
         System.out.println("T1 arrivato: " + t1.arrivato());
 
         // Fermata appartenente a un altro percorso
-
         try {
             t1.registraPassaggio(p2.getFermate().getFirst(), 9, 10);
         } catch (StazioneNonValida e) {
+            System.out.println("Fermata appartente ad un altro percorso");
             System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
@@ -227,6 +231,8 @@ public class Main{
         }
 
         // R5 - STATISTICHE TRENO
+        System.out.println("R5-STATISTICHE TRENO");
+
 
         try {
             t2.registraPassaggio(f1, 8, 35);
@@ -242,6 +248,7 @@ public class Main{
         System.out.println("Ritardo massimo t2: " + t2.ritardoMassimo());
         System.out.println("Ritardo finale t2: " + t2.ritardoFinale());
 
+        //questi dovrebbero essere 0 perchè senza passaggi
         System.out.println("Ritardo massimo t3 senza passaggi: " +
                 t3.ritardoMassimo());
 
