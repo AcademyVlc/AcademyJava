@@ -1,44 +1,36 @@
 package com.vlc.academy.esercizio1;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
+import java.util.*;
 
 public class Orari {
-    private List<Percorso> routes=new ArrayList<>();
+    private Map<String,Percorso> routes =new HashMap<String,Percorso>();
     private List<Treno> trains=new ArrayList<>();
 
     public Percorso creaPercorso(String codice, String categoria){
         Percorso p=new Percorso(codice,categoria);
-        routes.add(p);
+        routes.put(codice,p);
         return p;
     }
 
     public List<Percorso> getPercorsi() {
-        return routes;
+        return new ArrayList<>(routes.values());
     }
 
     public Percorso getPercorso(String codice){
-        for(Percorso p:routes){
-            if(p.getCodice().equals(codice)){
-                return p;
-            }
+        Percorso p=routes.get(codice);
+        if(p==null){ throw new PercorsoNonValido("Percorso" + codice +"non trovato"); }
+        return p;
         }
-        System.out.println("Route Not Found");
-        return null;
-    }
 
 
-    //Fatto in fretta, da controllare
+
     public Treno nuovoTreno(String codicePercorso, int giorno, int mese, int anno){
 
-        Treno t=new Treno(codicePercorso,giorno,mese,anno);
         Percorso p=getPercorso(codicePercorso);
         if (p==null){
-            PercorsoNonValido e=new PercorsoNonValido(codicePercorso);
-            System.out.println(e);
-            return null;
+           throw new PercorsoNonValido("Percorso" + codicePercorso + "non trovato");
         }
+        Treno t=new Treno(p,giorno,mese,anno);
         trains.add(t);
         return t;
 

@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class Percorso {
-    private String codice;
-    private String categoria;
+    private final String codice;
+    private final String categoria;
     private boolean straordinario;
-    private List<Fermata> stops=new ArrayList<Fermata>();
+    private final List<Fermata> stops=new ArrayList<Fermata>();
 
     public Percorso(String codice, String categoria) {
         this.codice = codice;
@@ -49,5 +49,8 @@ public class Percorso {
         return tmp;
     }
 
-
+//    @Override
+//    public String toString() {
+//        return String.format("Percorso" + this.getCodice() + "Categoria: "  + this.getCategoria() + "straordinario: " + this.isStraordinario());
+//    }
 }

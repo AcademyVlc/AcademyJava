@@ -1,22 +1,19 @@
 package com.vlc.academy.esercizio1;
 
 public class Treno {
-    private String codicePercorso;
-    int giorno;
-    int mese;
-    int anno;
+    private Percorso percorso;
+    private int giorno;
+    private final int mese;
+    private final int anno;
 
-    public Treno(String codicePercorso, int giorno, int mese, int anno) {
-        this.codicePercorso = codicePercorso;
+    public Treno(Percorso p, int giorno, int mese, int anno) {
+        this.percorso = p;
         this.giorno = giorno;
         this.mese = mese;
         this.anno = anno;
     }
 
-    //TODO
-    public Percorso getPercorso() {
-        return ;
-    }
+    public Percorso getPercorso() {return percorso;}
 
     public int getGiorno() {
         return giorno;
@@ -32,6 +29,6 @@ public class Treno {
 
     @Override
     public String toString() {
-        return "Treno " + ;
+        return String.format("Treno che percorre" + percorso.getCodice() + " di data: " + this.getGiorno() + "/" + this.getMese() + "/" + this.getAnno());
     }
 }
