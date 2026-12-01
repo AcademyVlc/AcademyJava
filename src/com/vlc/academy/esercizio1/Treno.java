@@ -1,10 +1,14 @@
 package com.vlc.academy.esercizio1;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Treno {
-    private Percorso percorso;
-    private int giorno;
+    private final Percorso percorso;
+    private final int giorno;
     private final int mese;
     private final int anno;
+    private final List<Passaggio> passaggi=new ArrayList<Passaggio>();
 
     public Treno(Percorso p, int giorno, int mese, int anno) {
         this.percorso = p;
@@ -25,6 +29,21 @@ public class Treno {
 
     public int getAnno() {
         return anno;
+    }
+
+    public Passaggio registraPassaggio(Fermata fermata, int ora, int minuti){
+        if(percorso.getFermate().contains(fermata)){
+            Passaggio p=new Passaggio(fermata,ora,minuti);
+            this.passaggi.add(p);
+            return p;
+        }
+        else{ throw  new StazioneNonValida("Stazione" + fermata.getStazione() + " non valida");
+        }
+
+    }
+
+    public boolean arrivato(){
+        return !passaggi.isEmpty();
     }
 
     @Override
