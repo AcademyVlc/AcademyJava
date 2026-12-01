@@ -32,6 +32,7 @@ public class Orari {
         }
         Treno t=new Treno(p,giorno,mese,anno);
         trains.add(t);
+        p.aggiungiTreno(t);
         return t;
 
 

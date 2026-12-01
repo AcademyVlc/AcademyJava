@@ -10,6 +10,7 @@ public class Percorso {
     private final String categoria;
     private boolean straordinario;
     private final List<Fermata> stops=new ArrayList<Fermata>();
+    private final List<Treno> trains=new ArrayList<Treno>();
 
     public Percorso(String codice, String categoria) {
         this.codice = codice;
@@ -49,8 +50,27 @@ public class Percorso {
         return tmp;
     }
 
-//    @Override
-//    public String toString() {
-//        return String.format("Percorso" + this.getCodice() + "Categoria: "  + this.getCategoria() + "straordinario: " + this.isStraordinario());
-//    }
+    double ritardoMedio(){
+        double tot=0.0;
+        tot=trains
+                .stream()
+                .mapToInt(Treno::ritardoFinale)
+                .average().orElse(0.0);
+        return tot;
+    }
+
+    double ritardoFinale(){
+        double tot=0.0;
+        tot=trains
+                .stream()
+                .mapToInt(Treno::ritardoFinale)
+                .sum();
+        return tot;
+    }
+
+    public void aggiungiTreno(Treno t) {
+        trains.add(t);
+    }
+
+
 }

@@ -46,6 +46,24 @@ public class Treno {
         return !passaggi.isEmpty();
     }
 
+    public int ritardoMassimo (){
+        int max;
+        max=passaggi
+                .stream()
+                .mapToInt(Passaggio::ritardo)
+                .max().orElse(0);
+        return max;
+    }
+
+    public int ritardoFinale (){
+        int tot;
+        tot=passaggi
+                .stream()
+                .mapToInt(Passaggio::ritardo)
+                .sum();
+        return tot;
+    }
+
     @Override
     public String toString() {
         return String.format("Treno che percorre" + percorso.getCodice() + " di data: " + this.getGiorno() + "/" + this.getMese() + "/" + this.getAnno());
