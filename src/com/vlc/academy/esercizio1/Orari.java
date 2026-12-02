@@ -8,7 +8,7 @@ public class Orari {
     private final Map<String,Percorso> routes = new HashMap<>();
     private final List<Treno> trains=new ArrayList<>();
 
-    public Percorso creaPercorso(String codice, String categoria){
+    public Percorso creaPercorso(String codice, String categoria) throws PercorsoNonValido {
         if(codice==null||categoria==null){
             throw new PercorsoNonValido("Codice o categoria null");
         }
@@ -17,25 +17,29 @@ public class Orari {
         }
 
         Percorso p=new Percorso(codice,categoria);
-        routes.put(codice,p);
+        aggiungiPercorso(codice,p);
         return p;
+    }
+
+    public void aggiungiPercorso(String codice, Percorso p) {
+        routes.put(codice, p);
     }
 
     public List<Percorso> getPercorsi() {
         return new ArrayList<>(routes.values());
     }
 
-    public Percorso getPercorso(String codice){
+    public Percorso getPercorso(String codice) throws PercorsoNonValido {
         Percorso p=routes.get(codice);
         if(p==null){ throw new PercorsoNonValido("Percorso " + codice +"non trovato"); }
         return p;
         }
 
 
-    public Treno nuovoTreno(String codicePercorso, int giorno, int mese, int anno){
+    public Treno nuovoTreno(String codicePercorso, int giorno, int mese, int anno) throws PercorsoNonValido {
 
         try {
-            LocalDate date = LocalDate.of(anno, mese, giorno);
+          LocalDate.of(anno, mese, giorno);
         } catch (DateTimeException e) {
             throw new PercorsoNonValido("Data illegale");
         }
@@ -55,15 +59,15 @@ public class Orari {
 
     public List<Treno> getTreni(){
 
-        List<Treno> tmp= new ArrayList<>();
-        trains
+//        List<Treno> tmp= new ArrayList<>();
+        return trains
                 .stream()
                 .sorted(Comparator.comparingInt(Treno::getAnno)
                         .thenComparingInt((Treno::getMese))
                         .thenComparingInt((Treno::getGiorno))
-                        .reversed())
-                .forEach(tmp::add);
-        return tmp;
+                        .reversed()).toList();
+//                .forEach(tmp::add);
+//        return tmp;
 
     }
 

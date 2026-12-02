@@ -7,7 +7,7 @@ import java.util.List;
 public class Percorso {
     private final String codice;
     private final String categoria;
-    private boolean straordinario;
+    private Boolean straordinario;
     private final List<Fermata> stops= new ArrayList<>();
     private final List<Treno> trains= new ArrayList<>();
 
@@ -25,7 +25,7 @@ public class Percorso {
         return codice;
     }
 
-    public boolean isStraordinario() {
+    public Boolean isStraordinario() {
         return straordinario;
     }
 
@@ -33,7 +33,7 @@ public class Percorso {
         this.straordinario = straordinario;
     }
 
-    public Fermata aggiungiFermata(String stazione,int ora, int minuti){
+    public Fermata aggiungiFermata(String stazione,int ora, int minuti) throws PercorsoNonValido, StazioneNonValida {
 
         if (stazione==null) throw new StazioneNonValida("Una stazione non può essere null");
         if (stazione.isEmpty()) throw new StazioneNonValida("Una stazione non può essere vuota");
@@ -67,9 +67,7 @@ public class Percorso {
 
 
    int ritardoFinale(){
-        int tot=0;
-        for(Treno treno: trains) tot+=treno.ritardoFinale();
-        return tot;
+       return trains.stream().mapToInt(Treno::ritardoFinale).sum();
     }
 
     public void aggiungiTreno(Treno t) {
