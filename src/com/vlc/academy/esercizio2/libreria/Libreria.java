@@ -1,0 +1,142 @@
+package com.vlc.academy.esercizio2.libreria;
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class Libreria {
+    private final List<Editore> editori=new ArrayList<>();
+    private final Map<Libro,List<Vendita>> libri=new HashMap<>();
+    private final List<Ordine> ordini=new ArrayList<>();
+
+    public Editore creaEditore(String nome, int tempoConsegna, String email){
+        if(tempoConsegna<0 || nome==null || email==null || nome.isBlank() || email.isBlank()){
+            throw new BadInputException("Tempo o stringa non validi");
+        }
+
+        Editore e=getEditore(nome);
+        if(e!=null){
+            System.out.println("Editore" + nome + " già presente");
+        }else{
+            e=new Editore(nome,tempoConsegna,email);
+            editori.add(e);
+        }
+        return e;
+    }
+
+    //ritorna null se non ha match
+    public Editore getEditore(String nome){
+        return  editori.stream()
+                .filter(e->e.getNome().equals(nome))
+                .findFirst().orElse(null);
+    }
+
+    public Collection<Editore> getEditori(){
+        return editori
+                .stream()
+                .sorted(Comparator.comparing(Editore::getNome))
+                .toList();
+    }
+
+    public Libro creaLibro(String titolo, String autore, int anno, double prezzo, String nomeEditore)
+    			throws EditoreInesistente {
+        if(titolo==null || autore==null || anno<0 || nomeEditore==null){
+            throw new BadInputException("Tempo o stringa non validi");
+        }
+
+
+        Editore e=getEditore(nomeEditore);
+        if(e==null){
+            throw new EditoreInesistente("Editore " + nomeEditore +" non presente");
+        }
+
+        Libro l=new Libro(titolo,autore,anno,prezzo,e);
+        libri.put(l,null);
+        return l;
+    }
+    
+    public Libro getLibro(String autore, String titolo){
+    if(titolo==null && autore==null){
+        throw new BadInputException("Stringhe non valide");
+    }
+    Libro l;
+
+    if(autore==null) l= ricercaLibro(titolo,1);
+
+    if(titolo==null) l= ricercaLibro(autore,2);
+
+    l=ricercaLibro(autore,titolo);
+
+    if(l==null){System.out.println("Libro non presente");}
+
+    return l;
+    }
+
+    private Libro ricercaLibro(String campo,int mode){
+
+        if(mode==1){
+            return libri.keySet()
+                    .stream()
+                    .filter(e->e.getTitolo().equals(campo))
+                    .findFirst().orElse(null);
+        }
+        if(mode==2){
+            return libri.keySet()
+                    .stream()
+                    .filter(e->e.getAutore().equals(campo))
+                    .findFirst().orElse(null);
+        }
+
+        return null;
+    }
+
+    private Libro ricercaLibro(String autore, String titolo){
+
+        return libri.keySet()
+                .stream()
+                .filter(e->e.getAutore().equals(autore))
+                .filter(e->e.getTitolo().equals(titolo))
+                .findFirst().orElse(null);
+
+    }
+
+    
+//    public List<Libro> getClassificaSettimana(final int settimana){
+//
+//
+//
+//        for(Libro l:libri){
+//          map=  l.getVendite()
+//                    .stream()
+//                    .collect(Collectors.groupingBy(Vendita::getSettimana,Collectors.counting()));
+//        }
+//
+//  //      map=RiordinaMappa(map);
+//
+//        return map;
+//    }
+
+//    private LinkedHashMap<Integer, Long> RiordinaMappa(Map<Integer, Long> map) {
+//
+//        Map<Integer, Long> map=new LinkedHashMap<>();
+//
+//        return (LinkedHashMap<Integer, Long>) map.entrySet()
+//                .stream()
+//                .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
+//                .forEach();
+//
+//    }
+
+    public Collection getClassificaMese(final int mese){
+        return null;
+    }
+
+//    public Collection getOrdini(){
+//        return null;
+//    }
+//
+//    public void ordineRicevuto(int numOrdine){
+//    }
+//
+//    public void leggi(String file){
+//    }
+}
