@@ -60,7 +60,8 @@ public class Orari {
                 .stream()
                 .sorted(Comparator.comparingInt(Treno::getAnno)
                         .thenComparingInt((Treno::getMese))
-                        .thenComparingInt((Treno::getGiorno)))
+                        .thenComparingInt((Treno::getGiorno))
+                        .reversed())
                 .forEach(tmp::add);
         return tmp;
 

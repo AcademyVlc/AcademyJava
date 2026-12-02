@@ -52,7 +52,6 @@ public class Treno {
 
     public int ritardoMassimo (){
         int max;
-        if(passaggi.isEmpty()) max=0;
         max=passaggi
                 .stream()
                 .mapToInt(Passaggio::ritardo)
@@ -60,10 +59,8 @@ public class Treno {
         return max;
     }
 
-    //TODO:BUG DEVE TORNARE IL RITARDO TOTALE, NON LA SOMMA DEI RITARDI
     public int ritardoFinale (){
         int tot;
-        if(passaggi.isEmpty()) tot=0;
         tot=passaggi
                 .stream()
                 .mapToInt(Passaggio::ritardo)

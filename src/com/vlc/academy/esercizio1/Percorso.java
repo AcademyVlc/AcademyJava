@@ -55,8 +55,8 @@ public class Percorso {
         return tmp;
     }
 
-    double ritardoMedio(){
-        double tot=0.0;
+    public double ritardoMedio(){
+        double tot;
         tot=trains
                 .stream()
                 .mapToInt(Treno::ritardoFinale)
@@ -64,13 +64,11 @@ public class Percorso {
         return tot;
     }
 
-    //TODO:BUG DEVE TORNARE IL RITARDO TOTALE, NON LA SOMMA DEI RITARDI
-    double ritardoFinale(){
-        double tot=0.0;
-        tot=trains
-                .stream()
-                .mapToInt(Treno::ritardoFinale)
-                .sum();
+
+
+   int ritardoFinale(){
+        int tot=0;
+        for(Treno treno: trains) tot+=treno.ritardoFinale();
         return tot;
     }
 
