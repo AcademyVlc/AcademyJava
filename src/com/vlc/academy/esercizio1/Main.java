@@ -157,19 +157,19 @@ public class Main{
 
         try {
             orari.nuovoTreno("IC2345", 32, 5, 2025);
-        } catch (Exception e) {
+        } catch (PercorsoNonValido e) {
             System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         try {
             orari.nuovoTreno("IC2345", 10, 13, 2025);
-        } catch (Exception e) {
+        } catch (PercorsoNonValido e) {
             System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
         try {
             orari.nuovoTreno("IC2345", 31, 2, 2025);
-        } catch (Exception e) {
+        } catch (PercorsoNonValido e) {
             System.out.println(e.getClass().getSimpleName() +":"+ e.getMessage());
         }
 
