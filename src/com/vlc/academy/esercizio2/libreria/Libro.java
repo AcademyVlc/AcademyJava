@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Libro {
-    private static int serialeOrdini=0;
     private final String titolo,autore;
     private final int anno;
     private final double prezzo;
@@ -101,13 +100,15 @@ public class Libro {
             return;
         }
         if (quantita<soglia){
-            Ordine e=new Ordine(editore,this,quantitaRiordino,serialeOrdini++);
+            Ordine e=new Ordine(editore,this,quantitaRiordino);
         }
 
     }
 
     public void setParametri(int soglia, int quantitaRiordino){
-        //TODO:check valori corretti
+        if(soglia<0 || quantitaRiordino<0){
+            throw new BadInputException("Soglia non valida");
+        }
 
         this.soglia=soglia;
         this.quantitaRiordino=quantitaRiordino;

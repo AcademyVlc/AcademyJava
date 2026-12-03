@@ -130,18 +130,24 @@ public class Libreria {
         return ordini;
     }
 
-//    public void ordineRicevuto(int numOrdine){
-//        Optional<Ordine> tmp=
-//        this.getOrdini()
-//                .stream()
-//                .filter(o->o.getNumero()==numOrdine)
-//                .findFirst().orElse(null);
-//
-//        if (tmp.isPresent()){
-//            tmp.get().getLibro().getQuantita()
-//        }
-//        else{System.out.println("Ordine non presente");}
-//    }
+    public void ordineRicevuto(int numOrdine){
+        Ordine o=getFromSerial(numOrdine);
+        if(o==null){
+            System.out.println("Ordine non presente");
+        }
+        else{
+            o.Ricevuto();
+            int numLibriGiaInLibreria=(o.getLibro().getQuantita());
+            o.getLibro().setQuantita(numLibriGiaInLibreria + o.getLibro().getQuantita());
+        }
+    }
+
+    private Ordine getFromSerial(int numOrdine) {
+        return ordini
+                .stream()
+                .filter(o->o.getNumero()==numOrdine)
+                .findFirst().orElse(null);
+    }
 
 //    public void leggi(String file){
 //    }

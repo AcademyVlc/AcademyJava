@@ -1,18 +1,19 @@
 package com.vlc.academy.esercizio2.libreria;
 
 public class Ordine {
+    private static int serialeOrdini=0;
     private Editore editore;
     private Libro libro;
-    private int quantita;
+    private int quantitaOrdinata;
     private boolean consegnato;
     private int numero;
 
-    public Ordine(Editore editore, Libro libro, int quantita, int numero) {
+    public Ordine(Editore editore, Libro libro, int quantitaOrdinata) {
         this.editore = editore;
         this.libro = libro;
-        this.quantita = quantita;
+        this.quantitaOrdinata = quantitaOrdinata;
         this.consegnato = false;
-        this.numero = numero;
+        this.numero = serialeOrdini++;
     }
 
     public Editore getEditore() {
@@ -24,14 +25,18 @@ public class Ordine {
     }
 
     public int getQuantita() {
-        return quantita;
+        return quantitaOrdinata;
     }
 
     public boolean isConsegnato() {
         return consegnato;
     }
 
+    public void Ricevuto(){ consegnato = true; }
+
     public int getNumero() {
         return numero;
     }
+
+
 }
