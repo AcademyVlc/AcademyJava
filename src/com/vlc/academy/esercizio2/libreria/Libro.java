@@ -1,11 +1,10 @@
 package com.vlc.academy.esercizio2.libreria;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class Libro {
+    private static int serialeOrdini=0;
     private final String titolo,autore;
     private final int anno;
     private final double prezzo;
@@ -14,6 +13,14 @@ public class Libro {
     private Map<Integer,Integer> venditeSettimana;
     private Map<Integer,Integer> venditeMese;
     private int soglia,quantitaRiordino;
+
+    public Map<Integer, Integer> getVenditeSettimana() {
+        return venditeSettimana;
+    }
+
+    public Map<Integer, Integer> getVenditeMese() {
+        return venditeMese;
+    }
 
     public Libro(String titolo, String autore, int anno, double prezzo, Editore editore) {
         this.titolo = titolo;
@@ -77,20 +84,24 @@ public class Libro {
            throw new VenditaNonValidaException("Vendita non valida: data inserita non corretta");
        }
 
+       int oldValue=venditeSettimana.get(settimana);
+       venditeSettimana.put(settimana,oldValue+1);
+       oldValue=venditeMese.get(mese);
+       venditeMese.put(mese,oldValue+1);
 
-        quantita=quantita-1;
-
-        checkOrdinazione(quantita);
+       quantita=quantita-1;
+       checkOrdinazione(quantita);
 
     }
+    
 
     private void checkOrdinazione(int quantita)  {
         if(soglia==-1){
-            //TODO
+            System.out.println("Non hai impostato nessuna soglia,non posso sapere se devo riordinare");
+            return;
         }
         if (quantita<soglia){
-            //TODO
-          //  Ordine e=new Ordine(editore,this,quantitaRiordino,generaNumeroOrdinazione());
+            Ordine e=new Ordine(editore,this,quantitaRiordino,serialeOrdini++);
         }
 
     }

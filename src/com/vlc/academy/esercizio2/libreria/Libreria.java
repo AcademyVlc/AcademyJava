@@ -99,37 +99,31 @@ public class Libreria {
 
     }
 
-//
-//    public List<Libro> getClassificaSettimana(final int settimana){
-//
-//
-//        List<Vendita> vendite=new ArrayList<>();
-//        for(Libro l:libri){
-//            vendite.addAll(l.getVendite());
-//        }
-//
-//        for(Vendita v:vendite){
-//            v.getLibro().
-//        }
-//
-//  //      map=RiordinaMappa(map);
-//
-//        return map;
-//    }
 
-//    private LinkedHashMap<Integer, Long> RiordinaMappa(Map<Integer, Long> map) {
-//
-//        Map<Integer, Long> map=new LinkedHashMap<>();
-//
-//        return (LinkedHashMap<Integer, Long>) map.entrySet()
-//                .stream()
-//                .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
-//                .forEach();
-//
-//    }
+    public LinkedList<Libro> getClassificaSettimana(final int settimana){
 
-    public Collection getClassificaMese(final int mese){
-        return null;
+        LinkedList<Libro> tmp=new LinkedList<>(libri);
+
+            tmp
+                .sort((l1,l2) ->
+                                Integer.compare
+                                        (l2.getVenditeSettimana().get(settimana),
+                                                l1.getVenditeSettimana().get(settimana)));
+
+        return tmp;
+    }
+
+    public LinkedList<Libro> getClassificaMese(final int mese){
+
+        LinkedList<Libro> tmp=new LinkedList<>(libri);
+
+        tmp
+                .sort((l1,l2) ->
+                        Integer.compare
+                                (l2.getVenditeMese().get(mese),
+                                        l1.getVenditeMese().get(mese)));
+
+        return tmp;
     }
 
     public List<Ordine> getOrdini(){
