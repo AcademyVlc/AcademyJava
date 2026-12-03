@@ -25,6 +25,6 @@ public class Editore {
 
     @Override
     public String toString() {
-        return "{Editore " + nome + ", email= " + email;
+        return "{Editore " + nome + ", email= " + email +"}";
     }
 }

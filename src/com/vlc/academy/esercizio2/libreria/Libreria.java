@@ -58,6 +58,23 @@ public class Libreria {
         return l;
     }
 
+    public Libro creaLibro(String titolo, String autore, int anno, double prezzo, String nomeEditore,int quantita)
+            throws EditoreInesistente {
+        if(titolo==null || autore==null || anno<0 || nomeEditore==null){
+            throw new BadInputException("Tempo o stringa non validi");
+        }
+
+
+        Editore e=getEditore(nomeEditore);
+        if(e==null){
+            throw new EditoreInesistente("Editore " + nomeEditore +" non presente");
+        }
+
+        Libro l=new Libro(titolo,autore,anno,prezzo,e,quantita);
+        libri.add(l);
+        return l;
+    }
+
     //ricerca Libro, se non trova niente torna null
     public Libro getLibro(String autore, String titolo){
     if(titolo==null && autore==null){
@@ -182,5 +199,6 @@ public class Libreria {
            throw new RuntimeException("Errore lettura file");
        }
    }
+
 }
 

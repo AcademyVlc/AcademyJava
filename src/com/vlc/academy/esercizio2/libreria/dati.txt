@@ -1,0 +1,21 @@
+E:Mondadori:5:info@mondadori.it
+E:Feltrinelli:7:info@feltrinelli.it
+L:Il Signore degli Anelli:J.R.R. Tolkien:1954:25.50:Mondadori:30
+Einaudi:4:info@einaudi.it
+L:1984:George Orwell:1949:12.00:Feltrinelli:20
+L:Harry Potter:J.K. Rowling:1997:18.50:Mondadori:15
+E:Einaudi:4:info@einaudi.it
+L:Il Piccolo Principe:Antoine de Saint-Exupery:1943:10.00:Einaudi:40
+L:Libro senza prezzo:Autore:2000:Einaudi:10
+E:Garzanti:abc:info@garzanti.it
+L:La Divina Commedia:Dante Alighieri:1321:20.00:Garzanti:25
+L:Il nome della rosa:Umberto Eco:1980:15.00:Feltrinelli:12
+X:Questa non è una riga valida
+E:Laterza:6
+L:Don Chisciotte:Miguel de Cervantes:1605:22.00:Laterza:18
+E:Sellerio:3:info@sellerio.it
+L:Il Gattopardo:Giuseppe Tomasi di Lampedusa:1958:14.50:Sellerio:8
+L:Libro con anno errato:Autore:duemila:15.00:Sellerio:10
+E::5:email@editore.it
+L:Libro con quantità errata:Autore:2001:10.00:Sellerio:abc
+L:Lo Hobbit:J.R.R. Tolkien:1937:16.00:Mondadori:22

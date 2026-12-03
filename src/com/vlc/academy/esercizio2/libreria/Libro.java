@@ -37,6 +37,19 @@ public class Libro {
         venditeMese = MapVenditeInitializer(12);
     }
 
+    public Libro(String titolo, String autore, int anno, double prezzo, Editore editore,int quantita) {
+        this.titolo = titolo;
+        this.autore = autore;
+        this.anno = anno;
+        this.prezzo = prezzo;
+        this.editore = editore;
+        this.quantita = quantita;
+        this.soglia=-1;
+        this.quantitaRiordino=-1;
+        venditeSettimana = MapVenditeInitializer(52);
+        venditeMese = MapVenditeInitializer(12);
+    }
+
     private Map<Integer, Integer> MapVenditeInitializer(int weekOrMonth) {
 
         HashMap<Integer, Integer> map = new HashMap<>();
