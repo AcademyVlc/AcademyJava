@@ -1,18 +1,19 @@
 package com.vlc.academy.esercizio2.libreria;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Libro {
-    private final String titolo;
-    private final String autore;
+    private final String titolo,autore;
     private final int anno;
     private final double prezzo;
     private final Editore editore;
     private int quantita;
-    private List<Vendita> vendite=new ArrayList<>();
-    private int soglia;
-    private int quantitaRiordino;
+    private Map<Integer,Integer> venditeSettimana;
+    private Map<Integer,Integer> venditeMese;
+    private int soglia,quantitaRiordino;
 
     public Libro(String titolo, String autore, int anno, double prezzo, Editore editore) {
         this.titolo = titolo;
@@ -21,6 +22,21 @@ public class Libro {
         this.prezzo = prezzo;
         this.editore = editore;
         this.quantita = 0;
+        this.soglia=-1;
+        this.quantitaRiordino=-1;
+        venditeSettimana = MapVenditeInitializer(52);
+        venditeMese = MapVenditeInitializer(12);
+    }
+
+    private Map<Integer, Integer> MapVenditeInitializer(int weekOrMonth) {
+
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        for(int i=1;i<=weekOrMonth;i++){
+            map.put(i,0);
+        }
+        return map;
+
     }
 
     public String getTitolo() {
@@ -61,7 +77,7 @@ public class Libro {
            throw new VenditaNonValidaException("Vendita non valida: data inserita non corretta");
        }
 
-        vendite.add(new Vendita(settimana,mese));
+
         quantita=quantita-1;
 
         checkOrdinazione(quantita);
@@ -69,21 +85,19 @@ public class Libro {
     }
 
     private void checkOrdinazione(int quantita)  {
+        if(soglia==-1){
+            //TODO
+        }
         if (quantita<soglia){
-            Ordine e=new Ordine(editore,this,quantitaRiordino,generaNumeroOrdinazione());
+            //TODO
+          //  Ordine e=new Ordine(editore,this,quantitaRiordino,generaNumeroOrdinazione());
         }
 
     }
 
-    private int generaNumeroOrdinazione() {
-        return 0;
-    }
-
-    public List<Vendita> getVendite() {
-        return vendite;
-    }
-
     public void setParametri(int soglia, int quantitaRiordino){
+        //TODO:check valori corretti
+
         this.soglia=soglia;
         this.quantitaRiordino=quantitaRiordino;
     }

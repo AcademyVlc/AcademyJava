@@ -1,11 +1,10 @@
 package com.vlc.academy.esercizio2.libreria;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class Libreria {
     private final List<Editore> editori=new ArrayList<>();
-    private final Map<Libro,List<Vendita>> libri=new HashMap<>();
+    private final List<Libro> libri=new ArrayList<>();
     private final List<Ordine> ordini=new ArrayList<>();
 
     public Editore creaEditore(String nome, int tempoConsegna, String email){
@@ -30,7 +29,7 @@ public class Libreria {
                 .findFirst().orElse(null);
     }
 
-    public Collection<Editore> getEditori(){
+    public List<Editore> getEditoriList(){
         return editori
                 .stream()
                 .sorted(Comparator.comparing(Editore::getNome))
@@ -50,21 +49,22 @@ public class Libreria {
         }
 
         Libro l=new Libro(titolo,autore,anno,prezzo,e);
-        libri.put(l,null);
+        libri.add(l);
         return l;
     }
-    
+
+    //ricerca Libro, se non trova niente torna null
     public Libro getLibro(String autore, String titolo){
     if(titolo==null && autore==null){
         throw new BadInputException("Stringhe non valide");
     }
     Libro l;
 
-    if(autore==null) l= ricercaLibro(titolo,1);
+    if(autore==null) {l= ricercaLibro(titolo,1);}
 
-    if(titolo==null) l= ricercaLibro(autore,2);
+    else if(titolo==null){ l= ricercaLibro(autore,2);}
 
-    l=ricercaLibro(autore,titolo);
+    else{l=ricercaLibro(autore,titolo);}
 
     if(l==null){System.out.println("Libro non presente");}
 
@@ -74,13 +74,13 @@ public class Libreria {
     private Libro ricercaLibro(String campo,int mode){
 
         if(mode==1){
-            return libri.keySet()
+            return libri
                     .stream()
                     .filter(e->e.getTitolo().equals(campo))
                     .findFirst().orElse(null);
         }
         if(mode==2){
-            return libri.keySet()
+            return libri
                     .stream()
                     .filter(e->e.getAutore().equals(campo))
                     .findFirst().orElse(null);
@@ -91,7 +91,7 @@ public class Libreria {
 
     private Libro ricercaLibro(String autore, String titolo){
 
-        return libri.keySet()
+        return libri
                 .stream()
                 .filter(e->e.getAutore().equals(autore))
                 .filter(e->e.getTitolo().equals(titolo))
@@ -99,15 +99,17 @@ public class Libreria {
 
     }
 
-    
+//
 //    public List<Libro> getClassificaSettimana(final int settimana){
 //
 //
-//
+//        List<Vendita> vendite=new ArrayList<>();
 //        for(Libro l:libri){
-//          map=  l.getVendite()
-//                    .stream()
-//                    .collect(Collectors.groupingBy(Vendita::getSettimana,Collectors.counting()));
+//            vendite.addAll(l.getVendite());
+//        }
+//
+//        for(Vendita v:vendite){
+//            v.getLibro().
 //        }
 //
 //  //      map=RiordinaMappa(map);
@@ -130,13 +132,23 @@ public class Libreria {
         return null;
     }
 
-//    public Collection getOrdini(){
-//        return null;
-//    }
-//
+    public List<Ordine> getOrdini(){
+        return ordini;
+    }
+
 //    public void ordineRicevuto(int numOrdine){
-//    }
+//        Optional<Ordine> tmp=
+//        this.getOrdini()
+//                .stream()
+//                .filter(o->o.getNumero()==numOrdine)
+//                .findFirst().orElse(null);
 //
+//        if (tmp.isPresent()){
+//            tmp.get().getLibro().getQuantita()
+//        }
+//        else{System.out.println("Ordine non presente");}
+//    }
+
 //    public void leggi(String file){
 //    }
 }
