@@ -28,10 +28,10 @@ public class Esempio {
         l1.registraVendita(4,1);
         l1.registraVendita(4,1);
         
-//        System.out.println("Sett 1: " + lib.getClassificaSettimana(1));
-//        System.out.println("Mese 1: " + lib.getClassificaMese(1));
+        System.out.println("Sett 1: " + lib.getClassificaSettimana(1));
+        System.out.println("Mese 1: " + lib.getClassificaMese(1));
         
-    //    System.out.println("Ordini: " + lib.getOrdini());
+        System.out.println("Ordini: " + lib.getOrdini());
         
     }
 }

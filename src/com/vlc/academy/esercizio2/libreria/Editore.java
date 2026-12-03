@@ -1,9 +1,9 @@
 package com.vlc.academy.esercizio2.libreria;
 
 public class Editore {
-    private String nome;
-    private int tempoConsegna;
-    private String email;
+    private final String nome;
+    private final int tempoConsegna;
+    private final String email;
 
     public Editore(String nome, int tempoConsegna, String email) {
     this.nome = nome;

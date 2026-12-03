@@ -2,11 +2,11 @@ package com.vlc.academy.esercizio2.libreria;
 
 public class Ordine {
     private static int serialeOrdini=0;
-    private Editore editore;
-    private Libro libro;
-    private int quantitaOrdinata;
+    private final Editore editore;
+    private final Libro libro;
+    private final int quantitaOrdinata;
     private boolean consegnato;
-    private int numero;
+    private final int numero;
 
     public Ordine(Editore editore, Libro libro, int quantitaOrdinata) {
         this.editore = editore;

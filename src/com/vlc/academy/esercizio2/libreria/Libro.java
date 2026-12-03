@@ -1,6 +1,8 @@
 package com.vlc.academy.esercizio2.libreria;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Libro {
@@ -9,9 +11,10 @@ public class Libro {
     private final double prezzo;
     private final Editore editore;
     private int quantita;
-    private Map<Integer,Integer> venditeSettimana;
-    private Map<Integer,Integer> venditeMese;
+    private final Map<Integer,Integer> venditeSettimana;
+    private final Map<Integer,Integer> venditeMese;
     private int soglia,quantitaRiordino;
+    private final List<Ordine> ordini=new ArrayList<>();
 
     public Map<Integer, Integer> getVenditeSettimana() {
         return venditeSettimana;
@@ -101,6 +104,7 @@ public class Libro {
         }
         if (quantita<soglia){
             Ordine e=new Ordine(editore,this,quantitaRiordino);
+            ordini.add(e);
         }
 
     }
@@ -113,4 +117,9 @@ public class Libro {
         this.soglia=soglia;
         this.quantitaRiordino=quantitaRiordino;
     }
+
+    public List<Ordine> getOrdini() {
+        return ordini;
+    }
+
 }

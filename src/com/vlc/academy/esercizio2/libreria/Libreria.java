@@ -1,11 +1,12 @@
 package com.vlc.academy.esercizio2.libreria;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class Libreria {
     private final List<Editore> editori=new ArrayList<>();
     private final List<Libro> libri=new ArrayList<>();
-    private final List<Ordine> ordini=new ArrayList<>();
+
 
     public Editore creaEditore(String nome, int tempoConsegna, String email){
         if(tempoConsegna<0 || nome==null || email==null || nome.isBlank() || email.isBlank()){
@@ -29,7 +30,7 @@ public class Libreria {
                 .findFirst().orElse(null);
     }
 
-    public List<Editore> getEditoriList(){
+    public List<Editore> getEditori(){
         return editori
                 .stream()
                 .sorted(Comparator.comparing(Editore::getNome))
@@ -127,7 +128,11 @@ public class Libreria {
     }
 
     public List<Ordine> getOrdini(){
-        return ordini;
+        return libri
+                .stream()
+                .map(Libro::getOrdini)
+                .flatMap(List::stream)
+                .collect(Collectors.toList());
     }
 
     public void ordineRicevuto(int numOrdine){
@@ -143,12 +148,12 @@ public class Libreria {
     }
 
     private Ordine getFromSerial(int numOrdine) {
-        return ordini
+        return  getOrdini()
                 .stream()
                 .filter(o->o.getNumero()==numOrdine)
                 .findFirst().orElse(null);
     }
 
-//    public void leggi(String file){
-//    }
+   public void leggi(String file){
+    }
 }
