@@ -1,7 +1,11 @@
 package com.vlc.academy.esercizio2.libreria;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.*;
 import java.util.stream.Collectors;
+
 
 public class Libreria {
     private final List<Editore> editori=new ArrayList<>();
@@ -155,5 +159,28 @@ public class Libreria {
     }
 
    public void leggi(String file){
-    }
+
+       try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+           String line;
+           while ((line = reader.readLine()) != null) {
+
+               String[] campi = line.split(";");
+
+               for (int i=0;i<campi.length;i++) {
+                   if(campi[i].equals("E")){
+                       creaEditore(campi[i+1],Integer.parseInt(campi[i+2]),campi[i+3]);
+                       i=i+3;
+                   }
+                   else if(campi[i].equals("L")){
+                       creaLibro(campi[i+1],campi[i+2],Integer.parseInt(campi[i+3]),Double.parseDouble(campi[i+4]),campi[i+5]);
+                       i=i+5;
+                   }
+
+               }
+           }
+       } catch (IOException | EditoreInesistente e) {
+           throw new RuntimeException("Errore lettura file");
+       }
+   }
 }
+

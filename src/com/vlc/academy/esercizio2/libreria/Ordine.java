@@ -39,4 +39,8 @@ public class Ordine {
     }
 
 
+    @Override
+    public String toString() {
+        return "Ordine numero " + numero +"(" + libro.getTitolo()+")";
+    }
 }

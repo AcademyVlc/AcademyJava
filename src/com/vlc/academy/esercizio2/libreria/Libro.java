@@ -99,7 +99,7 @@ public class Libro {
 
     private void checkOrdinazione(int quantita)  {
         if(soglia==-1){
-            System.out.println("Non hai impostato nessuna soglia,non posso sapere se devo riordinare");
+         //   System.out.println("Non hai impostato nessuna soglia,non posso sapere se devo riordinare");
             return;
         }
         if (quantita<soglia){
@@ -122,4 +122,8 @@ public class Libro {
         return ordini;
     }
 
+    @Override
+    public String toString() {
+        return "{Libro: " + titolo + ", autore=" + autore + " " + anno + "}";
+    }
 }
