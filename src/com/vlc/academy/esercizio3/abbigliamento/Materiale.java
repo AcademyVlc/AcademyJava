@@ -1,17 +1,25 @@
-package abbigliamento;
+package com.vlc.academy.esercizio3.abbigliamento;
 
 public class Materiale {
+	private final String nome;
+	private final double costoAlMetroQuadro;
 
+    public Materiale(String nome, double costoAlMetroQuadro) {
+        if(nome==null || costoAlMetroQuadro<=0) throw new IllegalArgumentException();
+        this.nome = nome;
+        this.costoAlMetroQuadro = costoAlMetroQuadro;
+    }
 
-	public Materiale(String nome, double cpsto) {		
-		// TODO Auto-generated constructor stub
-	}
+    public String getNome() {
+        return nome;
+    }
 
-	public String getNome(){
-		return null;
-	}
+    public double getCosto() {
+        return costoAlMetroQuadro;
+    }
 
-	public double getCosto(){
-		return 0.0;
+	@Override
+	public String toString() {
+		return nome;
 	}
 }

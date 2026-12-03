@@ -1,27 +1,43 @@
-package abbigliamento;
+package com.vlc.academy.esercizio3.abbigliamento;
 
-import java.util.Collection;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Collezione {
+	private final List<Capo> capi=new ArrayList<>();
 
 	public void add(Capo capo) {
-		// TODO Auto-generated method stub
-		
+
+		if(!this.capi.contains(capo)) {
+			capi.add(capo);
+		}
+
 	}
 
-	public Collection trova(Colore colore) {
-		// TODO Auto-generated method stub
-		return null;
+    public List<Capo> getCapi() {
+        return capi;
+    }
+
+    public List<Capo> trova(Colore colore) {
+
+		return capi
+				.stream()
+				.filter(c->c.getColore().equals(colore))
+				.toList();
 	}
 
-	public Collection trova(Materiale materiale) {
-		// TODO Auto-generated method stub
-		return null;
+	public List<Capo> trova(Materiale materiale) {
+		return capi
+				.stream()
+				.filter(c->c.getMateriale().equals(materiale))
+				.toList();
 	}
 
-	public Collection trova(Modello modello) {
-		// TODO Auto-generated method stub
-		return null;
+	public List<Capo> trova(Modello modello) {
+		return capi
+				.stream()
+				.filter(c->c.getModello().equals(modello))
+				.toList();
 	}
 
 }
