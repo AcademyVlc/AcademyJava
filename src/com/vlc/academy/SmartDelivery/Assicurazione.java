@@ -15,7 +15,7 @@ final class Assicurazione {
         }
 
         if (!Double.isFinite(valore) || valore <= 0) {
-            throw new AssicurazioneNonValidaException("Il valore dichiarato non è valido");
+            throw new AssicurazioneNonValidaException("Il valore dichiarato non e' valido");
         }
 
         if (statoSpedizione != StatoSpedizione.CREATA && statoSpedizione != StatoSpedizione.IN_PREPARAZIONE) {

@@ -64,7 +64,7 @@ public class SpedizioneService {
                 .anyMatch(s -> s.getTrackingID().equals(spedizione.getTrackingID()));
         if (esiste) {
             throw new SpedizioneDuplicataException(
-                    "Esiste già una spedizione con codice " + spedizione.getTrackingID());
+                    "Esiste gia' una spedizione con codice " + spedizione.getTrackingID());
         }
 
         deliveries.add(spedizione);

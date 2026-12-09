@@ -14,7 +14,7 @@ public class SmartDelivery {
             throw new WrongInputException("Cliente null");
         }
         if (cercaCliente(cus.getId()) != null) {
-            throw new IdDuplicatoException("ID già presente: " + cus.getId());
+            throw new IdDuplicatoException("ID gia' presente: " + cus.getId());
         }
         customers.add(cus);
     }
