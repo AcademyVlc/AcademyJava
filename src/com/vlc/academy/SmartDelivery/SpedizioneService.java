@@ -59,7 +59,8 @@ public class SpedizioneService {
         if (spedizione == null) {
             throw new WrongInputException("Spedizione nulla");
         }
-        boolean esiste = deliveries.stream()
+        boolean esiste = deliveries
+                .stream()
                 .anyMatch(s -> s.getTrackingID().equals(spedizione.getTrackingID()));
         if (esiste) {
             throw new SpedizioneDuplicataException(

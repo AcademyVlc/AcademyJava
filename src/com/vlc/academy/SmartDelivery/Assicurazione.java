@@ -27,7 +27,8 @@ final class Assicurazione {
     }
 
     double costo() {
-        return attiva ? valoreDichiarato * Assicurabile.PERCENTUALE_ASSICURAZIONE : 0.0;
+        if (attiva) return valoreDichiarato * Assicurabile.PERCENTUALE_ASSICURAZIONE;
+        return 0.0;
     }
 
     boolean isAttiva() {
