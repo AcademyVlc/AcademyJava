@@ -1,15 +1,23 @@
 package com.vlc.academy.esercizio4.elezioni;
 
 public class Elettore implements Cittadino{
-    private String nome,cognome;
+    private final String nome;
+    private final String cognome;
     private boolean votato,capolista,candidato;
+    private long numeroVoti;
 
-    public Elettore(String nome, String cognome) {
+    public Elettore(String nome, String cognome) throws  WrongInputException {
+        if(isVuoto(nome) || isVuoto(cognome)){throw new WrongInputException("Nome o cognome non validi");}
         this.nome = nome;
         this.cognome = cognome;
         this.votato=false;
         this.capolista=false;
         this.candidato=false;
+        this.numeroVoti=0;
+    }
+    private static boolean isVuoto(String s) {
+
+        return s == null || s.isBlank();
     }
 
     public void setCapolista(boolean capolista) {
@@ -45,9 +53,13 @@ public class Elettore implements Cittadino{
         return candidato;
     }
 
-    //TODO
     @Override
     public long getNumeroVoti() {
-        return 0;
+        return numeroVoti;
     }
+
+    @Override public String toString() { return nome + " " + cognome; }
+
+    public void setHaVotato() { this.votato = true; }
+    public void addVotoRicevuto() { this.numeroVoti++; }
 }
