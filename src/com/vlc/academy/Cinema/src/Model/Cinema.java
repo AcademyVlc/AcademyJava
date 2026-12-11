@@ -1,7 +1,6 @@
 package com.vlc.academy.Cinema.src.Model;
 
-import com.vlc.academy.Cinema.src.Exceptions.AlreadyPayedException;
-import com.vlc.academy.Cinema.src.Exceptions.NotEnoughSpaceException;
+import com.vlc.academy.Cinema.src.Exceptions.*;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -13,13 +12,15 @@ public class Cinema {
 
     private final String name;
     private double earnings;
-    private LocalTime openingTime,closureTime;
+    private final LocalTime openingTime,closureTime;
 
-    private List<Room> rooms=new ArrayList<>();
-    private List<Film> films=new ArrayList<>();
-    private List<Booking> bookings=new ArrayList<>();
+    private final List<Room> rooms=new ArrayList<>();
+    private final List<Film> films=new ArrayList<>();
+    private final List<Booking> bookings=new ArrayList<>();
+    private final List<Screening> screenings=new ArrayList<>();
 
 
+    //Default constructor
     public Cinema(String name) {
         this.name = name;
         this.earnings=0.0;
@@ -34,8 +35,19 @@ public class Cinema {
         this.closureTime=closureTime;
     }
 
-    public void addRoom(int seats){
-        rooms.add(new Room(roomSerial++,seats));
+    public String getName() {
+        return name;
+    }
+
+    public List<Room> getRooms() {
+        return rooms;
+    }
+
+    public List<Film> getFilms() {
+        return films;
+    }
+    public List<Booking> getBookings() {
+        return bookings;
     }
 
     public int getNumberOfRooms(){
@@ -46,20 +58,32 @@ public class Cinema {
         return earnings;
     }
 
-    public void addFilm(String name,int duration){
+    public void addRoom(int seats) throws RoomTooSmallException {
+        if(seats<20) throw new RoomTooSmallException();
+        rooms.add(new Room(roomSerial++,seats,name));
+    }
+
+    public void addFilm(String name,int duration) throws WrongNameException, FilmTooShortException {
+
+        if(name==null || name.isEmpty()) throw new WrongNameException();
+        if(duration<10) throw new FilmTooShortException();
         films.add(new Film(name,duration));
     }
 
-    public void scheduleProjection(int roomNumber, String filmName, LocalDateTime dateTime, double price){
+    public void scheduleScreening(int roomNumber, String filmName, LocalDateTime dateTime, double price) throws OccupiedRoomException, ClosedCinemaException, IllegalScreeningInput {
 
         Room room=getRoom(roomNumber);
         Film film=getFilm(filmName);
+        if(film==null || room==null) throw new IllegalScreeningInput();
+        if(!isOpen(dateTime.toLocalTime())) throw new ClosedCinemaException();
 
-        if(room.isAvaibleAt(dateTime)){
+        if(room.isAvailableAt(dateTime)){
 
-            room.getProjections().add(new Projection(room,film,dateTime.toLocalTime(),dateTime.toLocalDate(),price));
+            Screening scr=new Screening(room,film,dateTime.toLocalTime(),dateTime.toLocalDate(),price);
+            room.getScreenings().add(scr);
+            screenings.add(scr);
 
-        }
+        }else throw new OccupiedRoomException();
 
     }
 
@@ -77,12 +101,16 @@ public class Cinema {
                 .findFirst().orElse(null);
     }
 
-    public void addBooking(String groupLeaderName, Projection projection,int numOfPeople) throws NotEnoughSpaceException {
+    public void addBooking(String groupLeaderName, Screening screening, int numOfPeople) throws NotEnoughSpaceException {
 
-        if(projection.getRoom().getAvaibleSeats()<numOfPeople) throw new NotEnoughSpaceException();
+        if(getAvailableSeats(screening) < numOfPeople) throw new NotEnoughSpaceException();
 
-        bookings.add(new Booking(groupLeaderName,projection,numOfPeople));
+        bookings.add(new Booking(groupLeaderName, screening,numOfPeople));
 
+    }
+
+    private static int getAvailableSeats(Screening screening) {
+        return screening.getRoom().getAvailableSeats(screening);
     }
 
     public void payBooking(Booking booking) throws AlreadyPayedException {
@@ -92,6 +120,16 @@ public class Cinema {
 
     }
 
+    //Check if the cinema is open at specific time, if the cinema closes after midnight changes logic
+    public boolean isOpen(LocalTime time){
+     if(closureTime.isBefore(openingTime)){
+         return time.isAfter(openingTime) || time.isBefore(closureTime);
+     }
+     else return time.isAfter(openingTime) && time.isBefore(closureTime);
+    }
 
-
+    @Override
+    public String toString() {
+    return "Cinema " + name;
+    }
 }

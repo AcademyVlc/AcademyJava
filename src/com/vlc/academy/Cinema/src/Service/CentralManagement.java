@@ -1,49 +1,98 @@
 package com.vlc.academy.Cinema.src.Service;
 
-import com.vlc.academy.Cinema.src.Exceptions.IllegalTimeRangeException;
+import com.vlc.academy.Cinema.src.Exceptions.DuplicateException;
+import com.vlc.academy.Cinema.src.Exceptions.WrongNameException;
 import com.vlc.academy.Cinema.src.Model.*;
 
-import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class CentralManagement {
-    private List<Cinema> cinemas=new ArrayList<>();
+    private final List<Cinema> cinemas=new ArrayList<>();
 
-    public void addCinema(String name){
-        cinemas.add(new Cinema(name));
-    }
-
-    public void addCinema(String name, LocalTime openingTime, LocalTime closureTime) throws IllegalTimeRangeException {
-        if(
-                closureTime.isAfter(LocalTime.of(23,59))
-                || openingTime.isBefore(LocalTime.of(12,0))
-                || openingTime.isAfter(closureTime)
-        )
-            throw new IllegalTimeRangeException();
+    public void addCinema(String name, LocalTime openingTime, LocalTime closureTime) throws WrongNameException, DuplicateException {
+        if(name==null || name.isEmpty()) throw new WrongNameException();
+        if(getCinemaByName(name)!= null) throw new DuplicateException("Duplicate Cinema");
 
         cinemas.add(new Cinema(name,openingTime,closureTime));
     }
 
-    //TODO
+    //If I don't give opening/closure time there is a default 12:00-23:59
+    public void addCinema(String name) throws WrongNameException, DuplicateException {
+        if(name==null || name.isEmpty()) throw new WrongNameException();
+        if(getCinemaByName(name)!= null) throw new DuplicateException("Duplicate Cinema");
+
+        cinemas.add(new Cinema(name));
+    }
+
+    private Cinema getCinemaByName(String name) {
+        return cinemas
+                .stream()
+                .filter(cinema -> cinema.getName().equals(name))
+                .findFirst().orElse(null);
+    }
+
     public LinkedList<Cinema> getCinemasByEarning(){
-        return null;
-    }
-
-    //TODO
-    public LinkedList<Cinema> getCinemasByEarning(LocalDateTime start,LocalDateTime end){
-        return null;
-    }
-
-    //TODO
-    public String getCinemasbyNumOfBookings(){
-        return null;
-
+        return cinemas
+                .stream()
+                .sorted(Comparator.comparing(Cinema::getEarnings))
+                .collect(Collectors.toCollection(LinkedList::new));
 
     }
 
 
+    public Film getBestSeller(){
+
+        return  cinemas.stream()
+                .map(Cinema::getFilms)
+                .flatMap(Collection::stream)
+                .max(Comparator.comparing(Film::getNumOfSales)).orElse(null);
+
+    }
+
+
+    public String getBestSellerString(){
+        Film bestFilm=
+                cinemas.stream()
+                        .map(Cinema::getFilms)
+                        .flatMap(Collection::stream)
+                        .max(Comparator.comparing(Film::getNumOfSales)).orElse(null);
+
+        String s="No films";
+        if(bestFilm!=null) s=("The Best Seller is ") +bestFilm.getName() +" " + bestFilm.getNumOfSales()+ " sales" ;
+
+        return s;
+    }
+
+
+    public String getCinemasByNumOfBookings(){
+         LinkedList<Cinema> orderedCinemas=cinemas
+                 .stream()
+                 .sorted(Comparator.comparing(cinema -> cinema.getBookings().size()))
+                 .collect(Collectors.toCollection(LinkedList::new));
+
+         StringBuilder resultString= new StringBuilder();
+         for(Cinema c:orderedCinemas){
+             StringFormatter(c, resultString);
+         }
+
+         return resultString.toString();
+
+    }
+
+    private static void StringFormatter(Cinema c, StringBuilder resultString) {
+        resultString.append(c.toString());
+        resultString.append(" bookings:");
+        resultString.append(c.getBookings().size());
+        resultString.append("\n");
+    }
+
+    public List<Cinema> allCinemasWithThisFilm(String filmName){
+        return cinemas
+                .stream()
+                .filter(cinema -> cinema.getFilm(filmName)!=null)
+                .toList();
+    }
 
 }
