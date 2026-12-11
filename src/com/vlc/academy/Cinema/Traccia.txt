@@ -1,5 +1,9 @@
 Ogni cinema dispone di più sale. La direzione centrale deve poter aggiungere nuovi cinema, consultare quelli esistenti e analizzarne l’attività.
-Ogni cinema deve poter programmare i film in proiezione-.
+
+Ogni cinema deve poter programmare i film in proiezione.
+
 Il sistema deve inoltre consentire di gestire le prenotazioni. È sempre possibile conoscere quanti posti restano liberi per ogni film.
+
 Dopo la prenotazione, i gruppi possono procedere all’acquisto dei biglietti. Solo chi ha prenotato può acquistare. Il sistema deve poter tenere traccia degli incassi complessivi e verificare quali gruppi non hanno ancora pagato.
+
 La direzione della catena deve infine poter confrontare i cinema.

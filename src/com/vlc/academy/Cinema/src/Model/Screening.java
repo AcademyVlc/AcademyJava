@@ -10,7 +10,7 @@ public class Screening {
     private final LocalDateTime startTimeAndDate;
     private final LocalDateTime endingTimeAndDate;
     private final double price;
-    private int takenSeats;
+    private int availableSeats;
 
     public Screening(Room room, Film film, LocalTime time, LocalDate date, double price) {
         this.room = room;
@@ -18,6 +18,7 @@ public class Screening {
         this.price = price;
         this.startTimeAndDate=LocalDateTime.of(date,time);
         this.endingTimeAndDate=LocalDateTime.of(date,time).plusMinutes(film.getDurationInMinutes());
+        this.availableSeats=room.getTotalSeats();
     }
 
     public Room getRoom() {
@@ -40,18 +41,19 @@ public class Screening {
         return price;
     }
 
-    public int getTakenSeats() {
-        return takenSeats;
+    public int getAvailableSeats() {
+        return availableSeats;
     }
 
-    void addTakenSeats(int peopleNum){
-        takenSeats += peopleNum;
+    void takeSeats(int peopleNum){
+        availableSeats -= peopleNum;
     }
+
 
 
     @Override
     public String toString() {
-        return "Screening of " + film + " of Room" + room.getRoomNumber() + "of Cinema " + room.getCinemaName()
+        return "Screening of " + film + " of Room " + room.getRoomNumber() + " of Cinema " + room.getCinemaName()
                 + "(time:" + startTimeAndDate + ")";
     }
 }

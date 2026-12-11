@@ -7,6 +7,6 @@ public class IllegalScreeningInput extends Exception {
     }
 
     public IllegalScreeningInput() {
-        super("There is no such room or film");
+        super("Illegal room/film/price");
     }
 }

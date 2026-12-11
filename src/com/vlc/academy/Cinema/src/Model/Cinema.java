@@ -8,14 +8,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Cinema {
-    private static int roomSerial=0;
-
+    private  int roomSerial=0;
     private final String name;
     private double earnings;
     private final LocalTime openingTime,closureTime;
 
     private final List<Room> rooms=new ArrayList<>();
-    private final List<Film> films=new ArrayList<>();
+    private final List<Film> filmsCatalogue =new ArrayList<>();
     private final List<Booking> bookings=new ArrayList<>();
     private final List<Screening> screenings=new ArrayList<>();
 
@@ -35,25 +34,22 @@ public class Cinema {
         this.closureTime=closureTime;
     }
 
+    public String getOpeningPeriod(){
+        return openingTime +" - "+ closureTime;
+    }
     public String getName() {
         return name;
     }
-
-    public List<Room> getRooms() {
-        return rooms;
-    }
-
-    public List<Film> getFilms() {
-        return films;
-    }
-    public List<Booking> getBookings() {
-        return bookings;
-    }
-
     public int getNumberOfRooms(){
         return rooms.size();
     }
+    public List<Screening> getScreenings() {
+        return screenings;
+    }
 
+    public List<Booking> getBookings() {
+        return bookings;
+    }
     public double getEarnings() {
         return earnings;
     }
@@ -63,18 +59,25 @@ public class Cinema {
         rooms.add(new Room(roomSerial++,seats,name));
     }
 
-    public void addFilm(String name,int duration) throws WrongNameException, FilmTooShortException {
-
-        if(name==null || name.isEmpty()) throw new WrongNameException();
-        if(duration<10) throw new FilmTooShortException();
-        films.add(new Film(name,duration));
+    public List<Film> getFilmsCatalogue() {
+        return filmsCatalogue;
     }
 
-    public void scheduleScreening(int roomNumber, String filmName, LocalDateTime dateTime, double price) throws OccupiedRoomException, ClosedCinemaException, IllegalScreeningInput {
+    public boolean isThisFilmInCatalogue(String filmName){
+        return filmsCatalogue
+                .stream()
+                .anyMatch(fil->fil.getName().equals(filmName));
+    }
+
+    public void addToCatalogue (Film film){
+        filmsCatalogue.add(film);
+    }
+
+
+    public void scheduleScreening(int roomNumber, Film film, LocalDateTime dateTime, double price) throws OccupiedRoomException, ClosedCinemaException, IllegalScreeningInput {
 
         Room room=getRoom(roomNumber);
-        Film film=getFilm(filmName);
-        if(film==null || room==null) throw new IllegalScreeningInput();
+        if(!filmsCatalogue.contains(film) || room==null || price<0) throw new IllegalScreeningInput();
         if(!isOpen(dateTime.toLocalTime())) throw new ClosedCinemaException();
 
         if(room.isAvailableAt(dateTime)){
@@ -94,23 +97,38 @@ public class Cinema {
                .findFirst().orElse(null);
     }
 
-    public Film getFilm(String filmName){
-        return films
-                .stream()
-                .filter(film->film.getName().equals(filmName))
-                .findFirst().orElse(null);
+    //Returns the screening playing at that moment in the room
+    public Screening getScreeningAt(LocalDateTime localDateTime,int roomNum){
+       List<Screening> screenings=rooms.get(roomNum).getScreenings();
+
+       for(Screening s:screenings){
+           if(isWithinRange(localDateTime,s.getStartTimeAndDate(),s.getEndingTimeAndDate()))  return s;
+       }
+
+       return null;
     }
 
-    public void addBooking(String groupLeaderName, Screening screening, int numOfPeople) throws NotEnoughSpaceException {
+    //checks if target time is between start and end
+    public static boolean isWithinRange(LocalDateTime target, LocalDateTime start, LocalDateTime end) {
+        return !target.isBefore(start) && !target.isAfter(end);
+    }
 
+
+    public void addBooking(String groupLeaderName, Screening screening, int numOfPeople) throws NotEnoughSpaceException, WrongNameException, NegativePeopleException {
+
+        if(groupLeaderName==null || groupLeaderName.isEmpty()) throw new WrongNameException();
+        if(numOfPeople<1) throw new NegativePeopleException();
         if(getAvailableSeats(screening) < numOfPeople) throw new NotEnoughSpaceException();
 
-        bookings.add(new Booking(groupLeaderName, screening,numOfPeople));
 
+        bookings.add(new Booking(groupLeaderName, screening,numOfPeople));
+        screening.takeSeats(numOfPeople);
     }
 
     private static int getAvailableSeats(Screening screening) {
-        return screening.getRoom().getAvailableSeats(screening);
+        Room room=screening.getRoom();
+
+        return room.getAvailableSeats(screening);
     }
 
     public void payBooking(Booking booking) throws AlreadyPayedException {

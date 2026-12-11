@@ -51,13 +51,9 @@ public class Room {
 
 
     public int getAvailableSeats(Screening screening){
-        return totalSeats-screening.getTakenSeats();
+        return screening.getAvailableSeats();
     }
 
-
-    public void takeSeats(int numOfSeats, Screening screening){
-        screening.addTakenSeats(numOfSeats);
-    }
 
     @Override
     public String toString() {

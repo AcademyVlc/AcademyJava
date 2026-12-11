@@ -3,7 +3,7 @@ package com.vlc.academy.Cinema.src.Model;
 public class Booking {
     private final String groupLeaderName;
     private boolean payed;
-    private Screening screening;
+    private final Screening screening;
     private final int numOfPeople;
 
     public Booking(String groupLeaderName, Screening screening, int numOfPeople) {
@@ -15,10 +15,6 @@ public class Booking {
 
     public boolean isPayed() {
         return payed;
-    }
-
-    public Screening getScreening() {
-        return screening;
     }
 
     double pay(){
